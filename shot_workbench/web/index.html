@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>分镜工作台</title><link rel="stylesheet" href="/style.css?v=6"><script type="module" src="/app.js?v=6"></script></head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> 分镜工作台</div><div class="top-actions"><button id="key-settings" type="button">百炼 Key</button><button id="export" class="primary">组合并导出 MP4</button></div></header>
+<main>
+<div class="project"><div><h1 id="project-title">分镜工作台</h1><ul id="project-meta" class="metadata"></ul></div><div id="feedback" role="status" aria-live="polite"></div></div>
+<section aria-labelledby="assembly-title" class="assembly"><div class="section-head"><h2 id="assembly-title">分镜时间轴</h2><span id="mix-summary"></span></div><nav id="timeline" aria-label="分镜时间轴与已用镜头"></nav></section>
+<div class="workspace">
+<section class="preview">
+<div class="section-head"><h2 id="title">分镜预览</h2><span id="time"></span></div>
+<div class="player"><video id="video" playsinline muted preload="metadata"></video><div id="caption"></div></div>
+<audio id="audio" src="/media/original.m4a" preload="auto"></audio>
+<div class="transport"><button id="play" aria-label="播放或暂停">播放</button><input type="range" id="seek" min="0" max="8.8" step="0.03333" value="0" aria-label="镜头进度"><output id="elapsed">0.0 秒</output><label class="sound"><input id="sound" type="checkbox" checked> 原声</label></div>
+<div class="transcript"><span>本段口播</span><p id="line"></p></div>
+</section>
+<section class="details" aria-label="镜头候选和重抽">
+<div class="section-head"><h2>为此片段选镜头</h2><span id="count"></span></div>
+<div id="candidates"></div>
+<details class="reroll"><summary><span>重抽当前段</span><span id="seconds"></span></summary>
+<form id="generator">
+<label class="field">重抽模型<select id="model"><option value="wan">万相 3.0</option><option value="hh">HappyHorse 1.1</option></select></label>
+<label class="field">分镜提示词<textarea id="prompt" required maxlength="2000" rows="4"></textarea></label>
+<label class="field">修改备注<textarea id="note" maxlength="1000" rows="2" placeholder="记录需要修正的表情、动作或画面"></textarea></label>
+<div class="actions"><button type="button" id="save-note">保存备注</button><button type="submit" class="primary" id="reroll">提交重抽</button></div>
+<p class="quiet">按百炼生成时长计费。新镜头加入候选，由你决定是否采用。</p>
+</form>
+</details>
+</section>
+</div>
+<section class="activity"><div><h2>任务记录</h2><div id="jobs" class="records"></div></div><div><h2>已导出</h2><div id="exports" class="records"></div></div></section>
+</main>
+<dialog id="confirm"><form method="dialog"><h2>提交重抽</h2><p id="confirmation"></p><div class="actions"><button value="cancel">取消</button><button class="primary" value="submit">确认生成</button></div></form></dialog>
+<dialog id="export-dialog"><form method="dialog"><h2>确认导出组合</h2><ol id="export-list"></ol><p class="quiet">按时间顺序拼接，保留原声及项目提供的字幕。</p><div class="actions"><button value="cancel">返回调整</button><button class="primary" value="submit">确认导出 MP4</button></div></form></dialog>
+<dialog id="key-dialog"><form id="key-form">
+<h2>配置百炼 API Key</h2>
+<p>重抽镜头时使用。Key 仅保留在本次运行的本地后端内存中。</p>
+<label class="field">API Key<input id="key-input" type="password" required maxlength="243" autocomplete="off" spellcheck="false" placeholder="sk-…" autofocus></label>
+<p id="key-error" role="alert"></p>
+<div class="actions"><button id="cancel-key" type="button">取消</button><button id="save-key" class="primary">保存 Key</button></div>
+</form></dialog>
+</body></html>
